@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos | Olga International Academy</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+     <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        
+      
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .section-header {
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--bs-primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .top-bar {
+            background-color: var(--bs-primary) !important;
+            font-size: 0.9rem;
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+        
+        .about-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/about-bg.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 100px 0;
+            color: white;
+        }
+        
+        .value-card {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            height: 100%;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .team-member {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--bs-primary);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-content {
+            position: relative;
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            left: 55%;
+        }
+        
+        .timeline-content:after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--bs-primary);
+            border-radius: 50%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content:after {
+            right: -30px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content:after {
+            left: -30px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--bs-primary);
+            text-decoration: none;
+        }
+        
+        .agrement-badge {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .agrement-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        .agrement-number {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 70px);
+                left: 70px !important;
+            }
+            
+            .timeline-content:after {
+                left: -30px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre supérieure -->
+    <div class="top-bar bg-primary text-white py-2 d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="contact-info">
+                <span class="me-3"><i class="fas fa-phone-alt me-2"></i> +216 54 563 492</span>
+                <span><i class="fas fa-envelope me-2"></i> direction@oia-tn.com</span>
+            </div>
+            <div class="agrement-info ms-3">
+                <span><i class="fas fa-award me-2"></i>Agrément: 512775</span>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/oia.tn/?locale=fr_FR" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/in/olga-s-international-academy-04805475/?originalSubdomain=tn" class="text-white me-2"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/oia.tn/" class="text-white"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation principale -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Logo Centre" height="50">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="formation.html">Formations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="propos.html">À propos</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+  <style>
+       
+        .about-hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('./assets/teamsghayer.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 100px 0;
+            position: relative;
+        }
+        
+    </style>
+</head>
+    <!-- En-tête de page -->
+     <!-- Section À propos avec image de fond -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3" >À propos d'Olga International Academy</h1>
+                    <p class="lead mb-0" >Découvrez notre histoire, notre mission et notre engagement pour votre réussite</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <!-- L'image a été retirée car nous utilisons désormais un background -->
+                    <!-- Mais vous pouvez garder un élément graphique si nécessaire -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Section Notre histoire -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="fw-bold mb-4">Notre <span style="color: #de721f;">Histoire</span></h2>
+                    <p class="lead">Olga’s International Academy (OIA) est un établissement privé de formation professionnelle multidisciplinaire agréé par l’État tunisien sous le N° 51-275-11.
+Depuis sa création, OIA s’est donné pour mission d’accompagner les entreprises, institutions et universités en offrant des formations adaptées aux besoins du marché du travail.
+Son parcours est marqué par une évolution progressive :
+
+D’une offre initiale axée sur les soft skills et la bureautique,
+
+Vers une diversification intégrant le management, la communication, la finance, le marketing, la logistique, l’informatique et le digital,
+
+Jusqu’à une spécialisation dans des domaines techniques et académiques (sécurité des laboratoires, normes ISO, développement web, QHSE).</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="logo.png" alt="Notre histoire" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Notre mission -->
+    <section   class="why-choose-us-section text-white" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="fw-bold" style="color: white !important;">Notre <span style="color: #698cd4;">Mission</span> & <span style="color: #de721f;">Vision</span>  </h2>
+                <p class="lead "  style="color: white !important;">Notre engagement pour votre développement professionnel</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="card-body text-center p-5">
+                            <div class="value-icon mb-4">
+                                <i class="fas fa-bullseye fa-3x text-primary text-light"></i>
+                            </div>
+                            <h3 class="card-title mb-3" style="color: white !important;">Notre <span style="color: #698cd4 !important;"> Mission</span></h3>
+                            <p class="card-text">Notre mission est de maintenir et développer les compétences des individus et des organisations, tout en favorisant leur adaptation aux nouvelles technologies et aux évolutions des procédures de travail. Nous nous engageons à améliorer la performance, la productivité et la rentabilité de nos partenaires en leur proposant des formations pratiques, personnalisées et directement applicables à leur métier. Enfin, Olga’s International Academy se positionne comme un véritable pont entre le monde académique et professionnel, grâce à des partenariats solides aux niveaux national et international.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="card-body text-center p-5">
+                            <div class="value-icon mb-4">
+                                <i class="fas fa-eye fa-3x text-primary text-light"></i>
+                            </div>
+                            <h3 class="card-title mb-3" style="color: white !important;">Notre <span style="color: #de721f !important;"> Vision </span></h3>
+                            <p class="card-text">Notre vision est de devenir un acteur de référence en Tunisie et à l’international dans le domaine de la formation continue et du développement des compétences. Nous aspirons à offrir des programmes de haute qualité, constamment adaptés aux évolutions économiques, technologiques et sociales, afin de former des générations de managers, d’experts et de cadres supérieurs capables de relever les défis futurs. Olga’s International Academy se veut également un espace d’excellence pédagogique, ouvert à l’innovation, à l’interdisciplinarité et à la coopération internationale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Nos valeurs -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="fw-bold">Nos <span style="color: #de721f;">Valeurs</span></h2>
+                <p class="lead">Les principes qui guident chacune de nos actions</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon mb-4">
+                                <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Qualité</h4>
+                            <p class="card-text">contenus actualisés, experts qualifiés et suivi permanent des résultats.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon mb-4">
+                                <i class="fas fa-lightbulb fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Innovation</h4>
+                            <p class="card-text">anticipation des évolutions des métiers et intégration des nouvelles pratiques pédagogiques.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon mb-4">
+                                <i class="fas fa-hands-helping fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Engagement sociétal</h4>
+                            <p class="card-text">ouverture à la diversité culturelle, à la coopération académique et au développement durable.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon mb-4">
+                                <i class="fas fa-globe-africa fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Respect & Éthique</h4>
+                            <p class="card-text">ransparence et équité dans toutes nos relations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Notre agrément -->
+    <section   class="why-choose-us-section text-white" class="py-5  text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-3">Notre agrément</h2>
+                    <div class="agrement-badge mb-4">
+                        <i class="fas fa-certificate agrement-icon"></i>
+                        <div class="agrement-text">
+                            <span>Centre agréé sous le numéro</span>
+                            <span class="agrement-number">N°AGREMENT: 512775</span>
+                        </div>
+                    </div>
+                    <p class="lead">Cet agrément atteste de la qualité de nos formations et de notre conformité aux normes en vigueur dans le secteur de la formation professionnelle en Tunisie.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="assets/certi.png" alt="Certification" class="img-fluid" style="max-height: 200px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Section Notre équipe -->
+<section class="py-5 bg-light">
+  <div class="container">
+    
+    <!-- Titre -->
+    <div class="section-header text-center mb-5">
+      <h2 class="fw-bold">La <span class="text-primary">Fondatrice</span></h2>
+    </div>
+    
+    <!-- Carte en pleine largeur -->
+    <div class="row justify-content-center">
+      <div class="col-lg-10"> <!-- largeur réglable (10 colonnes sur 12) -->
+        <div class="card team-member border-0 shadow-lg d-flex flex-lg-row align-items-center overflow-hidden">
+          
+          <!-- Image à gauche -->
+          <div class="col-lg-5 p-0">
+            <img src="assets/directeur.jpg" alt="Directeur" class="img-fluid h-100 w-100 object-fit-cover">
+          </div>
+          
+          <!-- Texte à droite -->
+          <div class="col-lg-7 p-4">
+            <h4 class="card-title">Olfa Laaddheri</h4>
+            <p class="text-primary mb-2">Fondatrice </p>
+            <p class="card-text">
+             Forte de plus de 10 ans d’expérience dans la formation professionnelle, Olfa Laaddheri a créé Olga’s International Academy avec la volonté de rapprocher les compétences académiques et les besoins du marché du travail. Sa vision repose sur l’excellence, l’innovation et l’engagement humain.
+            </p>
+            <p>"Former aujourd’hui les talents de demain."</p>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+    <!-- Section Notre histoire chronologique -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="fw-bold">Notre <span class="text-primary" style="color: #de721f !important;">Histoire</span> en Dates</h2>
+                <p class="lead">Les grandes étapes de notre développement</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>2011</h4>
+                        <p>Agrément officiel par l’État tunisien (N° 51-275-11) pour la formation initiale et continue.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>2014</h4>
+                        <p>Lancement de catalogues de formation structurés autour de soft skills, finance, informatique, communication et marketing.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>2020-2021 </h4>
+                        <p>Élargissement aux secteurs stratégiques : logistique, transport, maintenance, hygiène et qualité, marketing digital, langues.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>2023-2024</h4>
+                        <p>Développement de programmes spécialisés pour universités et laboratoires (sécurité, gestion des risques, normes ISO, digitalisation académique).</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Aujourd’hui</h4>
+                        <p>OIA est reconnu comme un partenaire national et international pour la formation professionnelle continue, offrant une expertise multidisciplinaire adaptée aux besoins du marché.</p>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+
+
+     <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                
+             
+                
+                <div class="col-lg-3 mb-4">
+                    <h5 class="fw-bold mb-4">Contactez-nous</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>sousse immeble el Hefien </li>
+                        <li class="mb-3"><i class="fas fa-phone-alt me-2"></i> +216 54 563 492</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2"></i>  direction@oia-tn.com</li>
+                        <li><i class="fas fa-clock me-2"></i> Lundi-Vendredi: 8h30-18h30</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 Votre Centre de Formation. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white me-3">Politique de confidentialité</a>
+                    <a href="#" class="text-white">Conditions d'utilisation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+   
+
+    <!-- Bouton Retour en haut -->
+    <a href="#" class="back-to-top btn btn-primary rounded-circle shadow">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS personnalisé -->
+    <script>
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+     <!-- Bouton flottant -->
+<div id="chat-button">💬</div>
+
+<!-- Fenêtre du Chatbot -->
+<div id="chatbot">
+  <div id="chat-header">
+    🤖 Olga Bot
+    <span id="chat-close">&times;</span>
+
+  </div>
+
+
+  <div id="chat-body">
+    <div id="chat-messages"></div>
+    <input type="text" id="chat-input" placeholder="Écrivez votre message...">
+  </div>
+</div>
+
+<style>
+/* Bouton flottant */
+#chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bs-primary);
+  color: white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+/* Fenêtre du chatbot */
+#chatbot {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+#chat-header {
+  background: var(--bs-primary);
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+#chat-close {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+#chat-input {
+  border: none;
+  border-top: 1px solid #ddd;
+  padding: 10px;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+}
+
+.user { text-align: right; color: #16036b; margin: 5px 0; }
+.bot { text-align: left; color: #de721f; margin: 5px 0; }
+#chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;  /* 👈 important pour scroller */
+  font-size: 14px;
+  max-height: 300px; /* 👈 limite la hauteur interne */
+}
+</style>
+
+<script>
+// Base de connaissances avec plusieurs mots-clés pour chaque réponse
+const knowledge = [
+  {
+    keywords: ["bonjour", "salut", "coucou", "hello", "bonsoir", "salam", "سلام"],
+    answer: "Bonjour 👋! Bienvenue à Olga International Academy. Comment puis-je vous aider ?"
+  },
+  {
+    keywords: ["formations", "formation", "cours", "catalogue", "programme"],
+    answer: "📚 Nous proposons des formations en : Management & Leadership, Ressources Humaines, Communication, Marketing, Finance, Logistique, Informatique & IA."
+  },
+  {
+    keywords: ["localisation", "adresse", "où", "situé", "emplacement"],
+    answer: "📍 Nous sommes situés en Tunisie. Contactez-nous pour plus de détails sur notre adresse exacte."
+  },
+  {
+    keywords: ["contact", "téléphone", "email", "mail", "numéro"],
+    answer: "📞 Téléphone : +216 54 563 492 | ✉️ Email : direction@oia-tn.com"
+  }
+];
+
+// Fonction de recherche
+function getBotReply(userMsg) {
+  userMsg = userMsg.toLowerCase();
+  for (let item of knowledge) {
+    for (let kw of item.keywords) {
+      if (userMsg.includes(kw)) return item.answer;
+    }
+  }
+  return "Je peux vous aider sur : 'formations', 'localisation', 'contact' ou bien me dire 'bonjour' 🙂";
+}
+
+// Sélecteurs
+const chatButton = document.getElementById("chat-button");
+const chatWindow = document.getElementById("chatbot");
+const closeBtn = document.getElementById("chat-close");
+const input = document.getElementById("chat-input");
+const messages = document.getElementById("chat-messages");
+
+// Ouvrir / Fermer
+chatButton.addEventListener("click", () => {
+  chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+});
+closeBtn.addEventListener("click", () => {
+  chatWindow.style.display = "none";
+});
+
+// Gestion des messages
+input.addEventListener("keypress", (e) => {
+  if (e.key === "Enter" && input.value.trim() !== "") {
+    let userMsg = input.value;
+    messages.innerHTML += `<div class="user">👤 ${userMsg}</div>`;
+    input.value = "";
+
+    let botReply = getBotReply(userMsg);
+    messages.innerHTML += `<div class="bot">🤖 ${botReply}</div>`;
+    messages.scrollTop = messages.scrollHeight;
+
+    messages.scrollTop = messages.scrollHeight;
+  }
+});
+</script>
+
+</body>
+</html>
